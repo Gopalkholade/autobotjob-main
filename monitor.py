@@ -6,7 +6,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 
-from fetchers import ATS_FETCHERS, SESSION
+from fetchers import ATS_FETCHERS, FETCH_WORKERS, SESSION
 from filters import is_early_career_job, is_eligible_location, is_target_domain_job
 
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN")
@@ -173,8 +173,8 @@ def main():
     new_openings = []
     failed_targets = []
 
-    # Parallel scraping across 40 concurrent threads
-    with ThreadPoolExecutor(max_workers=40) as executor:
+    # Keep worker count bounded by the number of companies in this run.
+    with ThreadPoolExecutor(max_workers=min(FETCH_WORKERS, len(companies))) as executor:
         future_to_company = {executor.submit(process_target_company, c): c for c in companies}
         for future in as_completed(future_to_company):
             company_data = future_to_company[future]

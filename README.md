@@ -108,6 +108,10 @@ The script will:
 - send Telegram alerts when new relevant jobs appear
 - keep a daily summary window for active listings
 
+The monitor fetches companies concurrently (80 workers by default). Set
+`JOB_FETCH_WORKERS` to a positive integer to tune concurrency for your network
+and ATS rate limits; lower it if you see throttling.
+
 ## Notes
 
 - `seen_jobs.json` stores previously seen job IDs so the bot does not spam the same listing repeatedly.

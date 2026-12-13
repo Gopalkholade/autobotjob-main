@@ -1,10 +1,22 @@
+import os
 import threading
 import time
 import requests
 
+try:
+    FETCH_WORKERS = int(os.environ.get("JOB_FETCH_WORKERS", "80"))
+except ValueError as exc:
+    raise ValueError("JOB_FETCH_WORKERS must be a positive integer") from exc
+if FETCH_WORKERS < 1:
+    raise ValueError("JOB_FETCH_WORKERS must be a positive integer")
+
 # Connection-pooled session tuned for fast I/O failover
 SESSION = requests.Session()
-adapter = requests.adapters.HTTPAdapter(pool_connections=60, pool_maxsize=60, max_retries=0)
+adapter = requests.adapters.HTTPAdapter(
+    pool_connections=FETCH_WORKERS,
+    pool_maxsize=FETCH_WORKERS,
+    max_retries=0,
+)
 SESSION.mount("https://", adapter)
 SESSION.mount("http://", adapter)
 
