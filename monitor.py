@@ -2,6 +2,7 @@ import csv
 import html
 import json
 import os
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 
@@ -109,11 +110,20 @@ def send_telegram_alert(message_html: str):
         "parse_mode": "HTML",
         "disable_web_page_preview": False,
     }
-    try:
-        res = SESSION.post(url, json=payload, timeout=10)
-        res.raise_for_status()
-    except Exception as e:
-        print(f"Failed to send Telegram alert: {e}")
+    for attempt in range(3):
+        try:
+            res = SESSION.post(url, json=payload, timeout=10)
+            if res.status_code == 429:
+                retry_after = res.json().get("parameters", {}).get("retry_after", 5)
+                time.sleep(min(int(retry_after) + 1, 30))
+                continue
+            res.raise_for_status()
+            return
+        except Exception as e:
+            if attempt == 2:
+                print(f"Failed to send Telegram alert: {e}")
+            else:
+                time.sleep(2)
 
 
 def process_target_company(target: dict) -> tuple[list[tuple[str, dict]], bool]:
@@ -163,8 +173,8 @@ def main():
     new_openings = []
     failed_targets = []
 
-    # Parallel scraping across 25 concurrent threads
-    with ThreadPoolExecutor(max_workers=25) as executor:
+    # Parallel scraping across 40 concurrent threads
+    with ThreadPoolExecutor(max_workers=40) as executor:
         future_to_company = {executor.submit(process_target_company, c): c for c in companies}
         for future in as_completed(future_to_company):
             company_data = future_to_company[future]
@@ -189,7 +199,7 @@ def main():
             f"🚀 <b>Job Monitor Initialized</b>\n\n"
             f"• <b>Companies loaded:</b> {len(companies)}\n"
             f"• <b>Baseline jobs cataloged:</b> {len(current_run_jobs)}\n"
-            f"Tracking active for Data/AI/ML roles in India & Remote."
+            f"Tracking active for Data Analytics, Data Science & AI/ML Engineer roles in India & Remote."
         )
         return
 
@@ -213,6 +223,8 @@ def main():
                     f'🔗 <a href="{safe_url}">Apply Here</a>\n'
                 )
             send_telegram_alert("\n".join(message_lines))
+            if i + BATCH_SIZE < len(new_openings):
+                time.sleep(1.0)
     else:
         # Confirmation ping when no new jobs are found
         time_str = now_ist.strftime('%I:%M %p IST')
