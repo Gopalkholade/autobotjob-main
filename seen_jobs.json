@@ -1,5 +1,5 @@
 {
-  "last_summary_sent_at": "2026-12-05T23:10:53.354754+05:30",
+  "last_summary_sent_at": "2026-12-17T21:27:02.779950+05:30",
   "seen_ids": [
     "ashby_3y-health_7fcd0173-7424-44b1-9a79-0063b36504d5",
     "ashby_adaption_5635dd7e-a0ca-414d-b738-71500502dba9",
@@ -188,6 +188,7 @@
     "gh_cognite_4969944101",
     "gh_cognite_5026827101",
     "gh_cognite_5039749101",
+    "gh_cognite_5077858101",
     "gh_coherehealth_7693133003",
     "gh_coherehealth_7741414003",
     "gh_coherehealth_8218338003",
@@ -315,6 +316,7 @@
     "gh_newsweek_4731802006",
     "gh_nice_5044602101",
     "gh_nice_5072026101",
+    "gh_nice_5078904101",
     "gh_oddball_8213810003",
     "gh_okta_7626222",
     "gh_okta_7727730",
@@ -1713,6 +1715,7 @@
     "lever_brillio-2_fbeb1776-9c39-4225-a211-b4e0e307b140",
     "lever_brillio-2_fc539ea5-f59e-439c-a551-49b9931d4dff",
     "lever_cred_913a6616-78c9-4ca3-8c92-67ddea8a80df",
+    "lever_dnb_12345146-a35e-48fd-9382-6f24260f6d4e",
     "lever_dnb_f6a4fe79-0170-4a61-a571-372103189d70",
     "lever_fampay_01750a61-a53b-433f-8d8c-bfb5a18417f8",
     "lever_fampay_811d4537-ade2-43fa-83c5-e2d07839b402",
