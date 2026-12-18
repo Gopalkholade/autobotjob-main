@@ -1,5 +1,5 @@
 {
-  "last_summary_sent_at": "2026-12-17T21:27:02.779950+05:30",
+  "last_summary_sent_at": "2026-12-18T21:55:49.281897+05:30",
   "seen_ids": [
     "ashby_3y-health_7fcd0173-7424-44b1-9a79-0063b36504d5",
     "ashby_adaption_5635dd7e-a0ca-414d-b738-71500502dba9",
@@ -180,6 +180,8 @@
     "gh_capco_8440901",
     "gh_capco_8461908",
     "gh_capco_8472566",
+    "gh_capco_8473937",
+    "gh_capco_8473938",
     "gh_capco_8486970",
     "gh_carrotfertility_6144245004",
     "gh_celonis_7885808003",
@@ -2067,6 +2069,7 @@
     "lever_tsmg_b19aa6f1-676c-4b04-8d86-ab13d066edea",
     "lever_tsmg_fb2940df-16fa-4bbf-995f-80992c6253d6",
     "lever_weekdayworks_498d9958-65d2-4ae5-b1eb-c06a69f128b0",
+    "lever_weekdayworks_953af566-4c24-4348-9595-0eb2b6b3c7df",
     "lever_weekdayworks_a1e255e9-0dd4-4d57-96e8-0b3e9ffa8067",
     "lever_weekdayworks_f3ef402b-2a0f-411b-b14b-5239569cf67e",
     "lever_zimperium_5b35759a-d445-4fcb-b255-d719330af055",
